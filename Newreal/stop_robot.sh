@@ -27,6 +27,7 @@ stop_pattern() {
 }
 
 stop_pattern "${SCRIPT_DIR}/sensorsub[.]py" "sensorsub.py" 3
+stop_pattern "${SCRIPT_DIR}/pump_rack_node[.]py" "pump_rack_node.py" 3
 stop_pattern "${SCRIPT_DIR}/manual_drive[.]py" "manual_drive.py" 10
 stop_pattern "${SCRIPT_DIR}/watchdog_stop[.]py" "watchdog_stop.py" 3
 stop_pattern "${SCRIPT_DIR}/usb_camera[.]py" "usb_camera.py" 3

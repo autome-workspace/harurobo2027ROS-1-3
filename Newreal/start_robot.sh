@@ -17,6 +17,9 @@ USE_LIDAR="auto"        # auto / true / false
 CAMERA_WIDTH=640
 CAMERA_HEIGHT=480
 CAMERA_FPS=30.0
+SLCAN_PORT="/dev/serial/by-id/usb-WeAct_Studio_USB2CANV2_ComPort_B245206F33A6-if00"
+SLCAN_IF="slcan-pump"   # ポンプ＋ラック共用バス
+USE_PUMP_RACK="auto"    # auto / true / false
 PREVIEW_ONLY="false"    # --preview で CAN/モーターを起動せず /cmd_vel_preview で確認
 SAVE_IMG="false"
 VERBOSE="false"
@@ -25,12 +28,14 @@ VERBOSE="false"
 usage() {
   cat <<'EOF'
 使い方: bash Newreal/start_robot.sh [オプション]
-  引数なしで起動すると、カメラ・PS4・CAN足回り・ボール自動接近を一括起動します。
+  引数なしで起動すると、カメラ・PS4・CAN足回り・ポンプ/ラック・ボール自動接近を一括起動します。
 
 オプション:
   -c, --camera <device>   カメラデバイスを指定 (例: /dev/video0)
   -l, --lidar <device>    LiDAR (LD03) のシリアルポートを指定 (例: /dev/ttyUSB0)
       --no-lidar          LiDAR ノードを起動しない
+      --pump-port <dev>   WeAct USB2CANV2 のシリアルパスを指定
+      --no-pump-rack      ポンプ・ラックノード (slcan-pump) を起動しない
       --preview           CAN/モーターを起動せず /cmd_vel_preview 出力のみ確認する
       --save-img          labelingAll のデバッグ画像 (out_img.jpg) を保存する
       --verbose           labelingAll の詳細標準出力を有効にする
@@ -51,6 +56,15 @@ while [[ $# -gt 0 ]]; do
       ;;
     --no-lidar)
       USE_LIDAR="false"
+      shift
+      ;;
+    --pump-port)
+      SLCAN_PORT="${2:?--pump-port にシリアルパスを指定してください}"
+      USE_PUMP_RACK="true"
+      shift 2
+      ;;
+    --no-pump-rack)
+      USE_PUMP_RACK="false"
       shift
       ;;
     --preview)
@@ -86,6 +100,7 @@ CAM_PID=""
 LIDAR_PID=""
 WATCHDOG_PID=""
 DRIVE_PID=""
+PUMP_RACK_PID=""
 SENSORSUB_PID=""
 CLEANED_UP="false"
 
@@ -117,6 +132,7 @@ cleanup() {
   echo ""
   echo "== システムを安全停止しています =="
   stop_pid "${SENSORSUB_PID}" INT 3
+  stop_pid "${PUMP_RACK_PID}" INT 3
   # manual_drive.py は SIGINT でモーター無効化と watchdog への done 送信を行う
   stop_pid "${DRIVE_PID}" INT 10
   stop_pid "${WATCHDOG_PID}" INT 3
@@ -128,7 +144,7 @@ cleanup() {
 trap cleanup INT TERM EXIT
 
 echo "== 二重起動チェック =="
-if pgrep -f "${SCRIPT_DIR}/manual_drive[.]py|${SCRIPT_DIR}/watchdog_stop[.]py|${SCRIPT_DIR}/sensorsub[.]py" >/dev/null 2>&1; then
+if pgrep -f "${SCRIPT_DIR}/manual_drive[.]py|${SCRIPT_DIR}/watchdog_stop[.]py|${SCRIPT_DIR}/sensorsub[.]py|${SCRIPT_DIR}/pump_rack_node[.]py" >/dev/null 2>&1; then
   echo "ERROR: すでに Newreal のプロセスが起動しています。先に bash Newreal/stop_robot.sh を実行してください。" >&2
   exit 1
 fi
@@ -192,6 +208,35 @@ if [[ "${PREVIEW_ONLY}" != "true" ]]; then
   if ! ip -details link show dev can0 2>/dev/null | grep -q "ONE-SHOT> state ERROR-ACTIVE"; then
     echo "ERROR: can0 が ONE-SHOT / ERROR-ACTIVE になりませんでした。" >&2
     exit 1
+  fi
+
+  if [[ "${USE_PUMP_RACK}" != "false" ]]; then
+    echo "== ${SLCAN_IF} (ポンプ・ラック) 確認 =="
+    if ip link show dev "${SLCAN_IF}" >/dev/null 2>&1; then
+      if ! ip link show dev "${SLCAN_IF}" 2>/dev/null | grep -q "UP"; then
+        echo "${SLCAN_IF} を UP にします (sudo 権限が必要になる場合があります)..."
+        sudo ip link set dev "${SLCAN_IF}" up
+      fi
+      USE_PUMP_RACK="true"
+    elif [[ -e "${SLCAN_PORT}" ]]; then
+      echo "WeAct USB2CANV2 (${SLCAN_PORT}) から ${SLCAN_IF} を作成・有効化します..."
+      sudo slcand -o -c -s8 "${SLCAN_PORT}" "${SLCAN_IF}"
+      sleep 0.3
+      sudo ip link set dev "${SLCAN_IF}" up
+      USE_PUMP_RACK="true"
+    else
+      if [[ "${USE_PUMP_RACK}" == "true" ]]; then
+        echo "ERROR: 指定された WeAct USB2CANV2 が見つかりません: ${SLCAN_PORT}" >&2
+        exit 1
+      fi
+      echo "INFO: WeAct USB2CANV2 が見つからないためポンプ・ラックノードをスキップします。"
+      USE_PUMP_RACK="false"
+    fi
+
+    if [[ "${USE_PUMP_RACK}" == "true" ]] && ! ip link show dev "${SLCAN_IF}" 2>/dev/null | grep -q "UP"; then
+      echo "ERROR: ${SLCAN_IF} が UP になりませんでした。" >&2
+      exit 1
+    fi
   fi
 fi
 
@@ -289,6 +334,33 @@ if [[ "${PREVIEW_ONLY}" != "true" ]]; then
     echo "ERROR: manual_drive.py が READY になりませんでした。" >&2
     exit 1
   fi
+
+  if [[ "${USE_PUMP_RACK}" == "true" ]]; then
+    echo "== ポンプ・ラックノード起動 (${SLCAN_IF}) =="
+    : >"${LOG_DIR}/pump_rack.log"
+    python3 -u "${SCRIPT_DIR}/pump_rack_node.py" --interface "${SLCAN_IF}" \
+      >"${LOG_DIR}/pump_rack.log" 2>&1 &
+    PUMP_RACK_PID=$!
+
+    ready_pr="false"
+    for _ in $(seq 1 50); do
+      if ! kill -0 "${PUMP_RACK_PID}" 2>/dev/null; then
+        cat "${LOG_DIR}/pump_rack.log" >&2
+        echo "ERROR: pump_rack_node.py が起動直後に終了しました。" >&2
+        exit 1
+      fi
+      if grep -q "PumpRackNode started" "${LOG_DIR}/pump_rack.log" 2>/dev/null; then
+        ready_pr="true"
+        break
+      fi
+      sleep 0.1
+    done
+    if [[ "${ready_pr}" != "true" ]]; then
+      cat "${LOG_DIR}/pump_rack.log" >&2
+      echo "ERROR: pump_rack_node.py の起動確認がタイムアウトしました。" >&2
+      exit 1
+    fi
+  fi
 fi
 
 SENSORSUB_ARGS=()
@@ -311,6 +383,10 @@ echo "起動完了！"
 echo "  PS4 スティック : 手動移動（L1不要）"
 echo "  △ ボタン       : ボール自動接近開始（0〜許容誤差へ旋回 → None連続N回まで直進）"
 echo "  × ボタン       : 自動接近を中止して手動へ戻る"
+if [[ "${PREVIEW_ONLY}" != "true" ]] && [[ "${USE_PUMP_RACK}" == "true" ]]; then
+  echo "  R1 ボタン      : ポンプ ON/OFF 切替（slcan-pump ch4）"
+  echo "  十字キー       : ラック移動（上下=縦ch2 / 左右=前後ch3）"
+fi
 echo "  Ctrl+C         : 全プロセス安全停止（ログ保存先: ${LOG_DIR}）"
 echo ""
 
@@ -322,6 +398,10 @@ while kill -0 "${SENSORSUB_PID}" 2>/dev/null; do
     fi
     if ! kill -0 "${WATCHDOG_PID}" 2>/dev/null; then
       echo "ERROR: watchdog_stop.py が予期せず終了しました。ログ: ${LOG_DIR}/watchdog.log" >&2
+      exit 1
+    fi
+    if [[ "${USE_PUMP_RACK}" == "true" ]] && ! kill -0 "${PUMP_RACK_PID}" 2>/dev/null; then
+      echo "ERROR: pump_rack_node.py が予期せず終了しました。ログ: ${LOG_DIR}/pump_rack.log" >&2
       exit 1
     fi
   fi
