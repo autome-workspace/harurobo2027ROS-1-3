@@ -304,7 +304,11 @@ class SensorSubscriber(Node):
         self.cmd_pub.publish(cmd)
 
     def destroy_node(self):
-        self.cmd_pub.publish(Twist())
+        if rclpy.ok():
+            try:
+                self.cmd_pub.publish(Twist())
+            except Exception:
+                pass
         super().destroy_node()
 
 

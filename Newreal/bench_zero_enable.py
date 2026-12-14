@@ -8,7 +8,10 @@ import socket
 import struct
 import time
 
-from probe_dm3520_readonly import CAN_FRAME, CAN_RAW_ERR_FILTER, CAN_ERR_FLAG, CAN_ERR_MASK, verify_link
+from probe_dm3520_readonly import (
+    CAN_FRAME, CAN_RAW_ERR_FILTER, CAN_ERR_FLAG, CAN_ERR_MASK,
+    handle_can_error, verify_link,
+)
 
 MOTORS = range(1, 5)
 ZERO = bytes(8)
@@ -19,7 +22,8 @@ ENABLE = b'\xff' * 7 + b'\xfc'
 def feedback_state(packet, motor):
     cid, dlc, data = CAN_FRAME.unpack(packet)
     if cid & CAN_ERR_FLAG:
-        raise RuntimeError(f'CAN error {cid & CAN_ERR_MASK:#x}')
+        handle_can_error(cid, data, warn=(motor == MOTORS[0]))
+        return None
     if cid != 0x10 + motor or dlc != 8:
         return None
     # Register replies have a different layout; never interpret them as status.
@@ -101,6 +105,22 @@ def self_test():
     assert feedback_state(packet(0x11, bytes.fromhex('0100000000000000')), 1) == 0
     assert feedback_state(packet(0x11, bytes.fromhex('0100330900000000')), 1) is None
     assert feedback_state(packet(0x12, bytes(8)), 1) is None
+    # Non-fatal CRTL frames: recovery to active (0x40) and warning/overflow (0x0c / 0x01)
+    assert feedback_state(packet(CAN_ERR_FLAG | 0x4, bytes.fromhex('0040000000000000')), 1) is None
+    assert feedback_state(packet(CAN_ERR_FLAG | 0x4, bytes.fromhex('000c000000000000')), 2) is None
+    assert feedback_state(packet(CAN_ERR_FLAG | 0x4, bytes.fromhex('0001000000000000')), 2) is None
+    # Fatal error frames: passive (0x20), no-ACK (0x24), bus-off (0x40)
+    for err_cid, err_data, expected_substr in (
+        (CAN_ERR_FLAG | 0x4, '0020000000000000', 'TX_PASSIVE'),
+        (CAN_ERR_FLAG | 0x24, '000c000000000000', 'no ACK'),
+        (CAN_ERR_FLAG | 0x40, '0000000000000000', 'BUSOFF'),
+    ):
+        try:
+            feedback_state(packet(err_cid, bytes.fromhex(err_data)), 1)
+        except RuntimeError as exc:
+            assert expected_substr in str(exc), str(exc)
+        else:
+            raise AssertionError(f'expected RuntimeError for {err_cid:#x}')
     class Fake:
         def __init__(self):
             self.frames = []

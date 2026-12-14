@@ -1,0 +1,2 @@
+[INFO] [1797245754.578749082] [usb_camera]: Opened camera /dev/v4l/by-id/usb-WCM_USB_WEB_CAM-video-index0 (640x480 @ 30.0 fps)
+[WARN] [1797246101.299948881] [usb_camera]: Camera frame unavailable

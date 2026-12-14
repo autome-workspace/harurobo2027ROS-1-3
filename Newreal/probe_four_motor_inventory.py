@@ -5,7 +5,10 @@ import socket
 import struct
 import time
 
-from probe_dm3520_readonly import CAN_FRAME, CAN_RAW_ERR_FILTER, CAN_ERR_FLAG, CAN_ERR_MASK, verify_link
+from probe_dm3520_readonly import (
+    CAN_FRAME, CAN_RAW_ERR_FILTER, CAN_ERR_FLAG, CAN_ERR_MASK,
+    handle_can_error, verify_link,
+)
 
 MOTORS = {motor: 0x10 + motor for motor in range(1, 5)}
 REGISTERS = ((0x0e, 'sw_ver'), (0x0a, 'CTRL_MODE'), (0x09, 'TIMEOUT'),
@@ -15,7 +18,8 @@ REGISTERS = ((0x0e, 'sw_ver'), (0x0a, 'CTRL_MODE'), (0x09, 'TIMEOUT'),
 def decode_reply(packet, motor, rid):
     cid, dlc, data = CAN_FRAME.unpack(packet)
     if cid & CAN_ERR_FLAG:
-        raise RuntimeError(f'CAN error {cid & CAN_ERR_MASK:#010x}; no further requests')
+        handle_can_error(cid, data, warn=True)
+        return None
     if dlc != 8 or cid > 0x7ff:
         return None
     destination, operation, register, value = struct.unpack('<HBBI', data)

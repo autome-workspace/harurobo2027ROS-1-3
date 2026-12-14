@@ -19,6 +19,81 @@ CAN_FRAME = struct.Struct('=IB3x8s')
 CAN_RAW_ERR_FILTER = 2  # Linux uapi: linux/can/raw.h.
 CAN_ERR_FLAG = 0x20000000
 CAN_ERR_MASK = 0x1fffffff
+CAN_ERR_TX_TIMEOUT = 0x00000001
+CAN_ERR_LOSTARB = 0x00000002
+CAN_ERR_CRTL = 0x00000004
+CAN_ERR_PROT = 0x00000008
+CAN_ERR_TRX = 0x00000010
+CAN_ERR_ACK = 0x00000020
+CAN_ERR_BUSOFF = 0x00000040
+CAN_ERR_BUSERROR = 0x00000080
+CAN_ERR_RESTARTED = 0x00000100
+
+CAN_ERR_CRTL_RX_OVERFLOW = 0x01
+CAN_ERR_CRTL_TX_OVERFLOW = 0x02
+CAN_ERR_CRTL_RX_WARNING = 0x04
+CAN_ERR_CRTL_TX_WARNING = 0x08
+CAN_ERR_CRTL_RX_PASSIVE = 0x10
+CAN_ERR_CRTL_TX_PASSIVE = 0x20
+CAN_ERR_CRTL_ACTIVE = 0x40
+
+_CAN_ERR_NAMES = (
+    (CAN_ERR_TX_TIMEOUT, 'TX_TIMEOUT'),
+    (CAN_ERR_LOSTARB, 'LOSTARB'),
+    (CAN_ERR_CRTL, 'CRTL'),
+    (CAN_ERR_PROT, 'PROT'),
+    (CAN_ERR_TRX, 'TRX'),
+    (CAN_ERR_ACK, 'ACK'),
+    (CAN_ERR_BUSOFF, 'BUSOFF'),
+    (CAN_ERR_BUSERROR, 'BUSERROR'),
+    (CAN_ERR_RESTARTED, 'RESTARTED'),
+)
+_CAN_CRTL_NAMES = (
+    (CAN_ERR_CRTL_RX_OVERFLOW, 'RX_OVERFLOW'),
+    (CAN_ERR_CRTL_TX_OVERFLOW, 'TX_OVERFLOW'),
+    (CAN_ERR_CRTL_RX_WARNING, 'RX_WARNING'),
+    (CAN_ERR_CRTL_TX_WARNING, 'TX_WARNING'),
+    (CAN_ERR_CRTL_RX_PASSIVE, 'RX_PASSIVE'),
+    (CAN_ERR_CRTL_TX_PASSIVE, 'TX_PASSIVE'),
+    (CAN_ERR_CRTL_ACTIVE, 'ACTIVE'),
+)
+
+
+def describe_can_error(cid, data):
+    """Format a Linux SocketCAN error frame with decoded mask and CRTL flags."""
+    mask = cid & CAN_ERR_MASK
+    flags = [name for bit, name in _CAN_ERR_NAMES if mask & bit]
+    detail = '|'.join(flags) if flags else 'UNKNOWN'
+    if mask & CAN_ERR_CRTL and len(data) > 1:
+        ctrl = data[1]
+        ctrl_flags = [name for bit, name in _CAN_CRTL_NAMES if ctrl & bit]
+        detail += f"({','.join(ctrl_flags) if ctrl_flags else 'UNSPEC'})"
+    return f'CAN error {mask:#x} [{detail}] data={data.hex(" ")}'
+
+
+def handle_can_error(cid, data, warn=True):
+    """Raise on fatal CAN bus faults; ignore recovery-to-active and warn on CRTL warnings."""
+    mask = cid & CAN_ERR_MASK
+    ctrl = data[1] if len(data) > 1 else 0
+    if mask == CAN_ERR_CRTL and ctrl == CAN_ERR_CRTL_ACTIVE:
+        return
+    if mask == CAN_ERR_RESTARTED:
+        return
+    message = describe_can_error(cid, data)
+    fatal_mask = (
+        CAN_ERR_TX_TIMEOUT | CAN_ERR_LOSTARB | CAN_ERR_PROT
+        | CAN_ERR_TRX | CAN_ERR_ACK | CAN_ERR_BUSOFF | CAN_ERR_BUSERROR
+    )
+    passive_mask = CAN_ERR_CRTL_RX_PASSIVE | CAN_ERR_CRTL_TX_PASSIVE
+    if (mask & fatal_mask) or (mask & CAN_ERR_CRTL and (ctrl & passive_mask)):
+        if mask & CAN_ERR_ACK:
+            message += ' (no ACK: check motor power, e-stop, and CAN wiring/termination)'
+        raise RuntimeError(message)
+    if mask & CAN_ERR_CRTL:
+        if warn:
+            print(f'WARNING: {message}', flush=True)
+        return
+    raise RuntimeError(message)
 
 
 def request(rid):

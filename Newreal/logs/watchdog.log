@@ -1,0 +1,5 @@
+WATCHDOG: waiting for the first heartbeat on UDP 55901
+WATCHDOG: armed at 1123.814
+WATCHDOG: HEARTBEAT LOST at +313.020s; latching stop bursts
+WATCHDOG: cannot open CAN yet: [Errno 19] No such device
+WATCHDOG: bench reported clean exit

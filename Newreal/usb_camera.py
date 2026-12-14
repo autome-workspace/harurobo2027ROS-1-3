@@ -36,6 +36,9 @@ class UsbCamera(Node):
             (cv2.CAP_PROP_FPS, param('fps')), (cv2.CAP_PROP_BUFFERSIZE, 1),
         ):
             self.capture.set(field, value)
+        self.get_logger().info(
+            f"Opened camera {param('device')} ({self.width}x{self.height} @ {param('fps')} fps)"
+        )
         self.create_timer(1.0 / param('fps'), self.read)
 
     def read(self):
@@ -64,3 +67,7 @@ class UsbCamera(Node):
 
 def main():
     run(UsbCamera)
+
+
+if __name__ == '__main__':
+    main()

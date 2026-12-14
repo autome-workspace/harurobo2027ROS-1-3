@@ -96,6 +96,7 @@ stop_pid() {
   if [[ -z "${pid}" ]] || ! kill -0 "${pid}" 2>/dev/null; then
     return 0
   fi
+  pkill "-${sig}" -P "${pid}" 2>/dev/null || true
   kill "-${sig}" "${pid}" 2>/dev/null || true
   local i
   for ((i = 0; i < wait_sec * 10; i++)); do
@@ -104,6 +105,7 @@ stop_pid() {
     fi
     sleep 0.1
   done
+  pkill -KILL -P "${pid}" 2>/dev/null || true
   kill -KILL "${pid}" 2>/dev/null || true
 }
 
@@ -131,7 +133,18 @@ if pgrep -f "${SCRIPT_DIR}/manual_drive[.]py|${SCRIPT_DIR}/watchdog_stop[.]py|${
   exit 1
 fi
 
-# カメラデバイス解決
+# カメラデバイス解決（外付けUSBカメラを優先し、無ければ内蔵カメラ等へフォールバック）
+if [[ -z "${CAMERA_PORT}" ]]; then
+  for candidate in /dev/v4l/by-id/*-video-index0; do
+    if [[ -e "${candidate}" ]]; then
+      case "${candidate}" in
+        *Bison*|*Integrated*|*Chicony*|*Azurewave*|*Realtek*) continue ;;
+      esac
+      CAMERA_PORT="${candidate}"
+      break
+    fi
+  done
+fi
 if [[ -z "${CAMERA_PORT}" ]]; then
   for candidate in /dev/v4l/by-id/*-video-index0 /dev/video0; do
     if [[ -e "${candidate}" ]]; then
@@ -190,6 +203,7 @@ ros2 run joy game_controller_node --ros-args \
 JOY_PID=$!
 
 echo "== USB カメラ起動 =="
+: >"${LOG_DIR}/camera.log"
 python3 -u "${SCRIPT_DIR}/usb_camera.py" --ros-args \
   -p "device:=${CAMERA_PORT}" \
   -p "width:=${CAMERA_WIDTH}" \
@@ -197,6 +211,25 @@ python3 -u "${SCRIPT_DIR}/usb_camera.py" --ros-args \
   -p "fps:=${CAMERA_FPS}" \
   >"${LOG_DIR}/camera.log" 2>&1 &
 CAM_PID=$!
+
+ready_cam="false"
+for _ in $(seq 1 50); do
+  if ! kill -0 "${CAM_PID}" 2>/dev/null; then
+    cat "${LOG_DIR}/camera.log" >&2
+    echo "ERROR: usb_camera.py が起動直後に終了しました。" >&2
+    exit 1
+  fi
+  if grep -q "Opened camera" "${LOG_DIR}/camera.log" 2>/dev/null; then
+    ready_cam="true"
+    break
+  fi
+  sleep 0.1
+done
+if [[ "${ready_cam}" != "true" ]]; then
+  cat "${LOG_DIR}/camera.log" >&2
+  echo "ERROR: usb_camera.py の起動確認がタイムアウトしました。" >&2
+  exit 1
+fi
 
 if [[ "${USE_LIDAR}" == "true" ]]; then
   echo "== LD03 LiDAR 起動 (${LIDAR_PORT}) =="
