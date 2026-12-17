@@ -30,13 +30,13 @@ from manual_drive import (  # noqa: E402
 # ※ 速度をさらに上げたい場合は manual_drive.py の
 #    TWIST_MAX_LINEAR / TWIST_MAX_YAW もあわせて引き上げてください
 # ============================================================
-MANUAL_MAX_LINEAR_MPS = 1.00   # PS4 左スティック最大時の並進速度 [m/s] (旧 0.25 の4倍)
-MANUAL_MAX_YAW_RADPS = 2.00    # PS4 右スティック最大時の旋回速度 [rad/s] (旧 0.50 の4倍)
+MANUAL_MAX_LINEAR_MPS = 0.726  # PS4 左スティック最大時の並進速度 [m/s] (0.110 m/rad × 定格 6.6 rad/s)
+MANUAL_MAX_YAW_RADPS = 6.60    # PS4 右スティック最大時の旋回速度 [rad/s] (モーター定格出力速度 6.6 rad/s)
 JOY_DEADZONE = 0.12            # スティック不感帯（0.0〜1.0）
 
-APPROACH_SPEED_MPS = 0.48      # ボール自動接近（前進）時の直進速度 [m/s] (旧 0.12 の4倍)
-KP_YAW = 1.6                   # 自動旋回の比例ゲイン
-MAX_YAW = 1.40                 # 自動旋回の最大角速度 [rad/s] (旧 0.35 の4倍)
+APPROACH_SPEED_MPS = 0.726     # ボール自動接近（前進）時の直進速度 [m/s] (定格 6.6 rad/s 相当)
+KP_YAW = 6.6                   # 自動旋回の比例ゲイン（画面端で定格 6.6 rad/s に到達）
+MAX_YAW = 6.60                 # 自動旋回の最大角速度 [rad/s] (モーター定格出力速度 6.6 rad/s)
 MIN_YAW = 0.0                  # 摩擦対策の最低旋回速度（通常 0.0）
 
 ALIGN_SETTLE_FRAMES = 3        # 0〜許容誤差内に連続 N フレーム入ったら前進開始

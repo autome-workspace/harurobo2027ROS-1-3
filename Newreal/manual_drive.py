@@ -27,8 +27,8 @@ from probe_dm3520_readonly import CAN_FRAME, CAN_RAW_ERR_FILTER, CAN_ERR_MASK, v
 # ※ sensorsub.py の目標速度より少し余裕を持たせて丸め誤差停止を防ぐ
 # ※ 実際の車輪指令は bench_ds4_four.WHEEL_CAP (= 6.6 rad/s, モーター定格最大) で頭打ちされます
 # ============================================================
-TWIST_MAX_LINEAR = 1.10   # /cmd_vel で許容する並進速度上限 [m/s]
-TWIST_MAX_YAW = 2.20      # /cmd_vel で許容する旋回速度上限 [rad/s]
+TWIST_MAX_LINEAR = 0.80   # /cmd_vel で許容する並進速度上限 [m/s] (0.726 m/s + 余裕)
+TWIST_MAX_YAW = 6.80      # /cmd_vel で許容する旋回速度上限 [rad/s] (6.60 rad/s + 余裕)
 CMD_VEL_TIMEOUT = 0.50    # /cmd_vel 受信が途絶えた際に速度 0 にする時間 [秒]
 # ============================================================
 
@@ -172,18 +172,26 @@ def self_test():
     drive = TwistDrive()
     assert drive.command(0.0) == (0.,) * 4
 
-    # 1.00 m/s within TWIST_MAX_LINEAR (1.10) must drive cleanly (capped at WHEEL_CAP=6.6 rad/s)
-    drive.on_twist(FakeTwist(vx=1.00), 1.0)
-    assert drive.command(1.1)[0] > 0.0
+    # 0.726 m/s within TWIST_MAX_LINEAR (0.80) must drive at WHEEL_CAP=6.6 rad/s
+    drive.on_twist(FakeTwist(vx=0.726), 1.0)
+    vx_wheels = drive.command(1.1)
+    assert all(abs(w - exp) < 1e-9 for w, exp in zip(vx_wheels, (WHEEL_CAP, WHEEL_CAP, -WHEEL_CAP, -WHEEL_CAP)))
+
+    # 0.726 m/s lateral also caps cleanly at WHEEL_CAP=6.6 rad/s
+    drive.on_twist(FakeTwist(vy=0.726), 1.2)
+    vy_wheels = drive.command(1.3)
+    assert all(abs(w - exp) < 1e-9 for w, exp in zip(vy_wheels, (WHEEL_CAP, -WHEEL_CAP, -WHEEL_CAP, WHEEL_CAP)))
 
     # Timeout (> CMD_VEL_TIMEOUT) stops cleanly and recovers on next valid message
-    assert drive.command(1.0 + CMD_VEL_TIMEOUT + 0.01) == (0.,) * 4
-    drive.on_twist(FakeTwist(wz=2.0), 2.0)
-    assert drive.command(2.1) == (2.0, 2.0, 2.0, 2.0)
+    assert drive.command(1.2 + CMD_VEL_TIMEOUT + 0.01) == (0.,) * 4
+    drive.on_twist(FakeTwist(wz=6.60), 2.0)
+    assert drive.command(2.1) == (WHEEL_CAP, WHEEL_CAP, WHEEL_CAP, WHEEL_CAP)
 
     # Out-of-bounds command stops immediately
     drive.on_twist(FakeTwist(vx=TWIST_MAX_LINEAR + 0.05), 2.2)
     assert drive.command(2.21) == (0.,) * 4
+    drive.on_twist(FakeTwist(wz=TWIST_MAX_YAW + 0.05), 2.3)
+    assert drive.command(2.31) == (0.,) * 4
 
     print('PASS: MVP TwistDrive offline tests. No CAN socket opened.')
 
