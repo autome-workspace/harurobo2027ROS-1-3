@@ -27,16 +27,16 @@ from manual_drive import (  # noqa: E402
 
 # ============================================================
 # ユーザーが調整しやすい設定値（MVP用）
-# ※ 速度を 0.30 m/s 以上にしたい場合は manual_drive.py の
+# ※ 速度をさらに上げたい場合は manual_drive.py の
 #    TWIST_MAX_LINEAR / TWIST_MAX_YAW もあわせて引き上げてください
 # ============================================================
-MANUAL_MAX_LINEAR_MPS = 0.25   # PS4 左スティック最大時の並進速度 [m/s]
-MANUAL_MAX_YAW_RADPS = 0.50    # PS4 右スティック最大時の旋回速度 [rad/s]
+MANUAL_MAX_LINEAR_MPS = 1.00   # PS4 左スティック最大時の並進速度 [m/s] (旧 0.25 の4倍)
+MANUAL_MAX_YAW_RADPS = 2.00    # PS4 右スティック最大時の旋回速度 [rad/s] (旧 0.50 の4倍)
 JOY_DEADZONE = 0.12            # スティック不感帯（0.0〜1.0）
 
-APPROACH_SPEED_MPS = 0.12      # ボール自動接近（前進）時の直進速度 [m/s]
-KP_YAW = 0.8                   # 自動旋回の比例ゲイン
-MAX_YAW = 0.35                 # 自動旋回の最大角速度 [rad/s]
+APPROACH_SPEED_MPS = 0.48      # ボール自動接近（前進）時の直進速度 [m/s] (旧 0.12 の4倍)
+KP_YAW = 1.6                   # 自動旋回の比例ゲイン
+MAX_YAW = 1.40                 # 自動旋回の最大角速度 [rad/s] (旧 0.35 の4倍)
 MIN_YAW = 0.0                  # 摩擦対策の最低旋回速度（通常 0.0）
 
 ALIGN_SETTLE_FRAMES = 3        # 0〜許容誤差内に連続 N フレーム入ったら前進開始

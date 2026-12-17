@@ -25,9 +25,10 @@ from probe_dm3520_readonly import CAN_FRAME, CAN_RAW_ERR_FILTER, CAN_ERR_MASK, v
 # ============================================================
 # ユーザーが調整しやすい設定値（受け側の安全上限リミット）
 # ※ sensorsub.py の目標速度より少し余裕を持たせて丸め誤差停止を防ぐ
+# ※ 実際の車輪指令は bench_ds4_four.WHEEL_CAP (= 6.6 rad/s, モーター定格最大) で頭打ちされます
 # ============================================================
-TWIST_MAX_LINEAR = 0.30   # /cmd_vel で許容する並進速度上限 [m/s]
-TWIST_MAX_YAW = 0.60      # /cmd_vel で許容する旋回速度上限 [rad/s]
+TWIST_MAX_LINEAR = 1.10   # /cmd_vel で許容する並進速度上限 [m/s]
+TWIST_MAX_YAW = 2.20      # /cmd_vel で許容する旋回速度上限 [rad/s]
 CMD_VEL_TIMEOUT = 0.50    # /cmd_vel 受信が途絶えた際に速度 0 にする時間 [秒]
 # ============================================================
 
@@ -171,14 +172,14 @@ def self_test():
     drive = TwistDrive()
     assert drive.command(0.0) == (0.,) * 4
 
-    # 0.25 m/s within TWIST_MAX_LINEAR (0.30) must drive cleanly
-    drive.on_twist(FakeTwist(vx=0.25), 1.0)
+    # 1.00 m/s within TWIST_MAX_LINEAR (1.10) must drive cleanly (capped at WHEEL_CAP=6.6 rad/s)
+    drive.on_twist(FakeTwist(vx=1.00), 1.0)
     assert drive.command(1.1)[0] > 0.0
 
     # Timeout (> CMD_VEL_TIMEOUT) stops cleanly and recovers on next valid message
     assert drive.command(1.0 + CMD_VEL_TIMEOUT + 0.01) == (0.,) * 4
-    drive.on_twist(FakeTwist(wz=0.5), 2.0)
-    assert drive.command(2.1) == (0.5, 0.5, 0.5, 0.5)
+    drive.on_twist(FakeTwist(wz=2.0), 2.0)
+    assert drive.command(2.1) == (2.0, 2.0, 2.0, 2.0)
 
     # Out-of-bounds command stops immediately
     drive.on_twist(FakeTwist(vx=TWIST_MAX_LINEAR + 0.05), 2.2)
