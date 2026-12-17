@@ -12,7 +12,7 @@ from bench_zero_enable import MOTORS, feedback_state, send
 from bench_single_pulse import read_register, velocity
 from probe_dm3520_readonly import CAN_FRAME, CAN_RAW_ERR_FILTER, CAN_ERR_MASK, verify_link
 
-WHEEL_CAP = 6.6
+WHEEL_CAP = 41.36 #395*2PI/60
 WATCHDOG_ADDRESS = ('127.0.0.1', 55901)
 _heartbeat_socket = None
 
