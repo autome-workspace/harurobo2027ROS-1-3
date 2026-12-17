@@ -360,8 +360,34 @@ if [[ "${PREVIEW_ONLY}" != "true" ]]; then
       echo "ERROR: pump_rack_node.py の起動確認がタイムアウトしました。" >&2
       exit 1
     fi
+    sleep 0.25
   fi
 fi
+
+PUMP_RACK_LOG_LINE=0
+flush_pump_rack_notices() {
+  if [[ "${PREVIEW_ONLY}" == "true" ]] || [[ "${USE_PUMP_RACK}" != "true" ]]; then
+    return 0
+  fi
+  local log_file="${LOG_DIR}/pump_rack.log"
+  if [[ ! -f "${log_file}" ]]; then
+    return 0
+  fi
+  local total_lines
+  total_lines=$(wc -l < "${log_file}")
+  if (( total_lines <= PUMP_RACK_LOG_LINE )); then
+    return 0
+  fi
+  local start_line=$((PUMP_RACK_LOG_LINE + 1))
+  sed -n "${start_line},${total_lines}p" "${log_file}" | while IFS= read -r line; do
+    case "${line}" in
+      *"[WARN]"*|*"[ERROR]"*|*"CAN E-stop解除"*|*"正常復帰"*)
+        echo "[pump_rack] ${line}" >&2
+        ;;
+    esac
+  done
+  PUMP_RACK_LOG_LINE="${total_lines}"
+}
 
 SENSORSUB_ARGS=()
 if [[ "${PREVIEW_ONLY}" != "true" ]]; then
@@ -386,9 +412,11 @@ echo "  × ボタン       : 自動接近を中止して手動へ戻る"
 if [[ "${PREVIEW_ONLY}" != "true" ]] && [[ "${USE_PUMP_RACK}" == "true" ]]; then
   echo "  R1 ボタン      : ポンプ ON/OFF 切替（slcan-pump ch4）"
   echo "  十字キー       : ラック移動（上下=縦ch2 / 左右=前後ch3）"
+  echo "  OPTIONS ボタン : CAN E-stop 解除（0x001 送信・十字キーを離して押す）"
 fi
 echo "  Ctrl+C         : 全プロセス安全停止（ログ保存先: ${LOG_DIR}）"
 echo ""
+flush_pump_rack_notices
 
 while kill -0 "${SENSORSUB_PID}" 2>/dev/null; do
   if [[ "${PREVIEW_ONLY}" != "true" ]]; then
@@ -400,9 +428,12 @@ while kill -0 "${SENSORSUB_PID}" 2>/dev/null; do
       echo "ERROR: watchdog_stop.py が予期せず終了しました。ログ: ${LOG_DIR}/watchdog.log" >&2
       exit 1
     fi
-    if [[ "${USE_PUMP_RACK}" == "true" ]] && ! kill -0 "${PUMP_RACK_PID}" 2>/dev/null; then
-      echo "ERROR: pump_rack_node.py が予期せず終了しました。ログ: ${LOG_DIR}/pump_rack.log" >&2
-      exit 1
+    if [[ "${USE_PUMP_RACK}" == "true" ]]; then
+      flush_pump_rack_notices
+      if ! kill -0 "${PUMP_RACK_PID}" 2>/dev/null; then
+        echo "ERROR: pump_rack_node.py が予期せず終了しました。ログ: ${LOG_DIR}/pump_rack.log" >&2
+        exit 1
+      fi
     fi
   fi
   sleep 0.5

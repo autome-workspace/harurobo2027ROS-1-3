@@ -5,8 +5,10 @@
   Requires R1 release after startup or Joy 150 ms timeout recovery.
 - Rack (MAS ch 2/3, 0x218 DLC 8): D-pad only (no R2 interlock), single direction only.
   Requires all D-pad buttons released after startup or Joy 100 ms timeout recovery.
+- E-stop clear (0x001 DLC 3, 63 6C 72): Never auto-sent; sent only on explicit
+  OPTIONS (buttons[6]) press while D-pad is neutral (or via --clear-estop CLI).
 - Sends both frames every 20 ms on a steady-time timer; sends zero/stop on startup & shutdown.
-- Monitors 0x322/0x323/0x324 feedback (never auto-sends 0x001 CAN E-stop clear).
+- Monitors 0x322/0x323/0x324 feedback per channel.
 """
 import argparse
 import signal
@@ -25,6 +27,7 @@ HORIZONTAL_SPEED = 10           # ラック前後軸 (ch 3) の指令値（大�
 VERTICAL_SIGN = 1               # 縦軸の向き（1 または -1。逆なら -1 に変更）
 HORIZONTAL_SIGN = 1             # 前後軸の向き（1 または -1。逆なら -1 に変更）
 
+BUTTON_CLEAR_ESTOP = 6          # OPTIONS ボタン: CAN E-stop 解除 (0x001 送信)
 BUTTON_PUMP_R1 = 10             # R1 ボタン: ポンプ ON/OFF 切替
 BUTTON_DPAD_UP = 11             # 十字キー 上: ラック縦 (+)
 BUTTON_DPAD_DOWN = 12           # 十字キー 下: ラック縦 (-)
@@ -35,6 +38,8 @@ PUMP_JOY_TIMEOUT_S = 0.15       # ポンプの /joy 途絶タイムアウト [�
 RACK_JOY_TIMEOUT_S = 0.10       # ラックの /joy 途絶タイムアウト [秒] (100 ms)
 RACK_STALE_STAMP_S = 0.20       # /joy ヘッダ時刻の古さ許容上限 [秒]
 CONTROL_PERIOD_S = 0.02         # CAN 再送周期 [秒] (20 ms = 50 Hz)
+FB_WARN_INTERVAL_S = 2.0        # E-stop/計測無効警告の再出力間隔 [秒]
+ESTOP_CLEAR_CHECK_DELAY_S = 0.25  # E-stop 解除送信後の状態確認待ち時間 [秒]
 # ============================================================
 
 CAN_FRAME = struct.Struct('=IB3x8s')
@@ -46,6 +51,8 @@ CAN_ERR_MASK = 0x1FFFFFFF
 
 PUMP_ON_WORD = b'\x7f\xff'
 PUMP_OFF_WORD = b'\x00\x01'
+ESTOP_CLEAR_ID = 0x001
+ESTOP_CLEAR_DATA = b'clr'  # 0x63 0x6c 0x72
 
 
 def pack_can_frame(can_id: int, payload: bytes) -> bytes:
@@ -54,6 +61,11 @@ def pack_can_frame(can_id: int, payload: bytes) -> bytes:
     if not 0 <= len(payload) <= 8:
         raise ValueError(f'DLC must be 0..8, got {len(payload)}')
     return CAN_FRAME.pack(can_id, len(payload), payload.ljust(8, b'\x00'))
+
+
+def estop_clear_frame() -> tuple[int, bytes]:
+    """Encode MAS-CAN E-stop clear frame (0x001, DLC 3, 'clr' = 63 6C 72)."""
+    return ESTOP_CLEAR_ID, ESTOP_CLEAR_DATA
 
 
 def duty_frame(channel: int, active: bool) -> tuple[int, bytes]:
@@ -215,6 +227,78 @@ class RackState:
         return self.vertical_raw, self.horizontal_raw
 
 
+class EstopClearGate:
+    """OPTIONS edge trigger to send 0x001 CAN E-stop clear while D-pad is neutral."""
+
+    def __init__(self, timeout_s: float = PUMP_JOY_TIMEOUT_S):
+        self.timeout_s = timeout_s
+        self.released_seen = False
+        self.prev_pressed = False
+        self.last_joy_at = None
+
+    def reset(self):
+        self.released_seen = False
+        self.prev_pressed = False
+
+    def expire(self, now: float):
+        if self.last_joy_at is not None and (now - self.last_joy_at) > self.timeout_s:
+            self.reset()
+            self.last_joy_at = None
+
+    def on_joy(self, pressed: bool, dpad_neutral: bool, now: float, valid: bool = True) -> str | None:
+        """Return 'clear', 'blocked_dpad', or None."""
+        self.expire(now)
+        if not valid:
+            self.reset()
+            return None
+        self.last_joy_at = now
+        if not pressed:
+            self.released_seen = True
+            self.prev_pressed = False
+            return None
+        rising = pressed and not self.prev_pressed
+        self.prev_pressed = True
+        if not self.released_seen or not rising:
+            return None
+        return 'clear' if dpad_neutral else 'blocked_dpad'
+
+
+def classify_feedback(fb: dict, pump_channel: int) -> tuple[str, str]:
+    """Return (state_key, human_message) for a decoded 0x322/0x323/0x324 frame."""
+    cid = fb['can_id']
+    status = fb['status']
+    dlc = fb['dlc']
+    if cid in (0x322, 0x323):
+        ch = 2 if cid == 0x322 else 3
+        if fb['can_estop'] and dlc < 8:
+            return (
+                'estop_invalid',
+                f'ラック ch{ch} (0x{cid:03x}): CAN E-stop保持/計測無効 '
+                f'(status=0x{status:02x}, dlc={dlc})。'
+                f'C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。',
+            )
+        if fb['can_estop']:
+            return (
+                'estop',
+                f'ラック ch{ch} (0x{cid:03x}): CAN E-stop保持中 '
+                f'(status=0x{status:02x}, dlc={dlc})。OPTIONSボタンまたは --clear-estop で解除してください。',
+            )
+        if dlc < 8:
+            return (
+                'invalid',
+                f'ラック ch{ch} (0x{cid:03x}): C610計測無効/保護停止 '
+                f'(status=0x{status:02x}, dlc={dlc})。C610電源・緑ランプID・CAN2配線を確認してください。',
+            )
+        return ('ok', f'ラック ch{ch} (0x{cid:03x}): 正常復帰 (status=0x{status:02x}, dlc={dlc})')
+    if fb['can_estop']:
+        return (
+            'estop',
+            f'ポンプ ch{pump_channel} (0x{cid:03x}): CAN E-stop保持中 '
+            f'(status=0x{status:02x}, dlc={dlc})。OPTIONSボタンまたは --clear-estop で解除してください。',
+        )
+    return ('ok', f'ポンプ ch{pump_channel} (0x{cid:03x}): 正常復帰 (status=0x{status:02x}, dlc={dlc})')
+
+
 def open_slcan_socket(interface: str) -> socket.socket:
     can = socket.socket(socket.AF_CAN, socket.SOCK_RAW, socket.CAN_RAW)
     filters = b''.join(struct.pack('=II', cid, CAN_SFF_MASK) for cid in (0x322, 0x323, 0x324))
@@ -223,6 +307,38 @@ def open_slcan_socket(interface: str) -> socket.socket:
     can.bind((interface,))
     can.setblocking(False)
     return can
+
+
+def clear_estop_once(interface: str = SLCAN_INTERFACE, pump_channel: int = PUMP_CHANNEL, wait_s: float = 0.5) -> int:
+    """Send a single 0x001 CAN E-stop clear frame and report feedback on stdout."""
+    cid, data = estop_clear_frame()
+    with open_slcan_socket(interface) as can:
+        can.send(pack_can_frame(cid, data))
+        print(f"CAN E-stop解除送信: {interface} ({cid:#05x} {data.hex(' ')})")
+        latest: dict[int, tuple[str, str]] = {}
+        deadline = time.monotonic() + wait_s
+        while time.monotonic() < deadline:
+            try:
+                packet = can.recv(CAN_FRAME.size)
+            except BlockingIOError:
+                time.sleep(0.01)
+                continue
+            rx_id, dlc, raw = CAN_FRAME.unpack(packet)
+            if rx_id & CAN_ERR_FLAG:
+                continue
+            fb = decode_feedback(rx_id, dlc, raw[:dlc])
+            if fb is not None:
+                latest[rx_id] = classify_feedback(fb, pump_channel)
+    if not latest:
+        print('WARN: 応答フレーム (0x322/0x323/0x324) を受信できませんでした。CAN1配線と基板電源を確認してください。')
+        return 1
+    failed = False
+    for rx_id in sorted(latest):
+        state, msg = latest[rx_id]
+        print(f'  [{state.upper()}] {msg}')
+        if state != 'ok':
+            failed = True
+    return 1 if failed else 0
 
 
 def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: bool = False):
@@ -257,6 +373,10 @@ def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: 
                 vertical_sign=int(self.get_parameter('vertical_sign').value),
                 horizontal_sign=int(self.get_parameter('horizontal_sign').value),
             )
+            self.estop_clear = EstopClearGate(PUMP_JOY_TIMEOUT_S)
+            self.fb_state: dict[int, str] = {}
+            self.fb_last_warn_at: dict[int, float] = {}
+            self.pending_clear_check_at: float | None = None
             self.last_state = None
             self.can = None
             if not self.dry_run:
@@ -272,7 +392,7 @@ def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: 
             mode = 'DRY-RUN (CAN送信なし)' if self.dry_run else f'LIVE ({self.interface})'
             self.get_logger().info(
                 f'PumpRackNode started [{mode}] '
-                f'pump=ch{self.pump_channel}(R1) rack=ch2/3(D-pad)'
+                f'pump=ch{self.pump_channel}(R1) rack=ch2/3(D-pad) clear=OPTIONS'
             )
 
         def stamp_valid(self, stamp) -> bool:
@@ -280,9 +400,42 @@ def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: 
             ros_now = self.get_clock().now().nanoseconds * 1e-9
             return stamp_s > 0.0 and -0.05 <= (ros_now - stamp_s) <= RACK_STALE_STAMP_S
 
+        def send_estop_clear(self, now: float):
+            cid, data = estop_clear_frame()
+            self.rack.reset()
+            self.get_logger().info(
+                f"CAN E-stop解除送信: ({cid:#05x} {data.hex(' ')})。フィードバックを確認します..."
+            )
+            if self.can is None:
+                return
+            try:
+                self.can.send(pack_can_frame(cid, data))
+                self.pending_clear_check_at = now + ESTOP_CLEAR_CHECK_DELAY_S
+            except OSError as error:
+                self.get_logger().error(f'CAN E-stop解除送信失敗: {error}')
+
+        def check_clear_result(self):
+            self.pending_clear_check_at = None
+            rack_ids = (0x322, 0x323)
+            missing = [cid for cid in rack_ids if cid not in self.fb_state]
+            bad = [cid for cid in rack_ids if cid in self.fb_state and self.fb_state[cid] != 'ok']
+            if not missing and not bad:
+                self.get_logger().info('CAN E-stop解除成功: ラック ch2/ch3 は正常復帰しました。')
+                return
+            details = []
+            for cid in rack_ids:
+                ch = 2 if cid == 0x322 else 3
+                st = self.fb_state.get(cid, 'no_fb')
+                details.append(f'ch{ch}={st}')
+            self.get_logger().warning(
+                f"CAN E-stop解除後も未復帰 ({', '.join(details)})。"
+                f'C610電源・緑ランプID・CAN2配線を確認してください。'
+            )
+
         def on_joy(self, msg: Joy):
             now = time.monotonic()
-            required_max = max(
+            required_buttons = (
+                BUTTON_CLEAR_ESTOP,
                 BUTTON_PUMP_R1,
                 BUTTON_DPAD_UP,
                 BUTTON_DPAD_DOWN,
@@ -290,21 +443,13 @@ def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: 
                 BUTTON_DPAD_RIGHT,
             )
             valid_buttons = (
-                len(msg.buttons) > required_max
-                and all(
-                    msg.buttons[i] in (0, 1)
-                    for i in (
-                        BUTTON_PUMP_R1,
-                        BUTTON_DPAD_UP,
-                        BUTTON_DPAD_DOWN,
-                        BUTTON_DPAD_LEFT,
-                        BUTTON_DPAD_RIGHT,
-                    )
-                )
+                len(msg.buttons) > max(required_buttons)
+                and all(msg.buttons[i] in (0, 1) for i in required_buttons)
             )
             if not valid_buttons:
                 self.pump.on_joy(False, now, valid=False)
                 self.rack.on_joy((False, False, False, False), now, valid=False)
+                self.estop_clear.on_joy(False, True, now, valid=False)
                 self.get_logger().warning('不正な /joy ボタン入力を受信したため停止します。', throttle_duration_sec=1.0)
                 return
 
@@ -322,7 +467,22 @@ def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: 
             if not rack_valid:
                 self.get_logger().warning('古い /joy タイムスタンプのためラック指令をゼロにします。', throttle_duration_sec=1.0)
 
-        def drain_feedback(self):
+            dpad_neutral = not any(dpad)
+            clear_action = self.estop_clear.on_joy(
+                msg.buttons[BUTTON_CLEAR_ESTOP] == 1,
+                dpad_neutral and rack_valid,
+                now,
+                valid=True,
+            )
+            if clear_action == 'clear':
+                self.send_estop_clear(now)
+            elif clear_action == 'blocked_dpad':
+                self.get_logger().warning(
+                    '十字キーを押したままでは E-stop 解除できません。十字キーを離してから OPTIONS を押してください。',
+                    throttle_duration_sec=1.0,
+                )
+
+        def drain_feedback(self, now: float):
             if self.can is None:
                 return
             for _ in range(128):
@@ -343,20 +503,18 @@ def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: 
                 fb = decode_feedback(cid, dlc, data[:dlc])
                 if fb is None:
                     continue
-                if fb['can_id'] in (0x322, 0x323):
-                    ch = 2 if fb['can_id'] == 0x322 else 3
-                    if fb['can_estop'] or fb['dlc'] < 8:
-                        self.get_logger().warning(
-                            f"ラック ch{ch} (0x{fb['can_id']:03x}): CAN E-stop保持/計測無効 "
-                            f"(status=0x{fb['status']:02x}, dlc={fb['dlc']})。"
-                            f'C610電源・緑ランプID・CAN2配線を確認してください（自動解除しません）。',
-                            throttle_duration_sec=2.0,
-                        )
-                elif fb['can_id'] == 0x324 and fb['can_estop']:
-                    self.get_logger().warning(
-                        f"ポンプ ch{self.pump_channel} (0x324): CAN E-stop保持 (status=0x{fb['status']:02x})",
-                        throttle_duration_sec=2.0,
-                    )
+                state, text = classify_feedback(fb, self.pump_channel)
+                prev_state = self.fb_state.get(cid)
+                self.fb_state[cid] = state
+                if state == 'ok':
+                    if prev_state is not None and prev_state != 'ok':
+                        self.get_logger().info(text)
+                        self.fb_last_warn_at.pop(cid, None)
+                    continue
+                last_warn = self.fb_last_warn_at.get(cid)
+                if prev_state != state or last_warn is None or (now - last_warn) >= FB_WARN_INTERVAL_S:
+                    self.get_logger().warning(text)
+                    self.fb_last_warn_at[cid] = now
 
         def send_outputs(self, pump_on: bool, rack_speeds: tuple[int, int]):
             p_id, p_data = duty_frame(self.pump_channel, pump_on)
@@ -377,8 +535,10 @@ def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: 
                 self.get_logger().error(f'CAN送信失敗: {error}', throttle_duration_sec=1.0)
 
         def tick(self):
-            self.drain_feedback()
             now = time.monotonic()
+            self.drain_feedback(now)
+            if self.pending_clear_check_at is not None and now >= self.pending_clear_check_at:
+                self.check_clear_result()
             pump_on = self.pump.command(now)
             rack_speeds = self.rack.command(now)
             self.send_outputs(pump_on, rack_speeds)
@@ -421,10 +581,15 @@ def self_test():
     assert speed_frame(10, 0) == (0x218, bytes.fromhex('00000000000a0000'))
     assert speed_frame(0, -10) == (0x218, bytes.fromhex('000000000000fff6'))
     assert speed_frame(0, 0) == (0x218, bytes(8))
+    assert estop_clear_frame() == (0x001, bytes.fromhex('636c72'))
 
     packed = pack_can_frame(0x221, b'\x7f\xff')
     cid, dlc, buf = CAN_FRAME.unpack(packed)
     assert cid == 0x221 and dlc == 2 and buf[:2] == b'\x7f\xff'
+
+    packed_clr = pack_can_frame(*estop_clear_frame())
+    cid, dlc, buf = CAN_FRAME.unpack(packed_clr)
+    assert cid == 0x001 and dlc == 3 and buf[:3] == b'clr'
 
     # 2. Pump R1 toggle + release-first + 150ms timeout
     pump = PumpState(timeout_s=0.15)
@@ -469,13 +634,33 @@ def self_test():
     rack.on_joy((True, False, False, False), 0.27)  # Held after timeout -> must release first
     assert rack.command(0.28) == (0, 0)
 
-    # 4. Feedback decoding (37 [3] CAN E-stop vs 11 [8] / 13 [5] normal stop)
+    # 4. Feedback decoding & classification (37 [3] CAN E-stop vs 11 [8] / 13 [5] normal stop)
     fb_estop = decode_feedback(0x322, 3, bytes.fromhex('370000'))
     assert fb_estop is not None and fb_estop['can_estop'] is True
+    assert classify_feedback(fb_estop, 4)[0] == 'estop_invalid'
+    fb_estop_only = decode_feedback(0x323, 8, bytes.fromhex('3100000000000000'))
+    assert fb_estop_only is not None and classify_feedback(fb_estop_only, 4)[0] == 'estop'
+    fb_invalid_only = decode_feedback(0x322, 3, bytes.fromhex('170000'))
+    assert fb_invalid_only is not None and classify_feedback(fb_invalid_only, 4)[0] == 'invalid'
     fb_ok = decode_feedback(0x322, 8, bytes.fromhex('1100000000000000'))
     assert fb_ok is not None and fb_ok['can_estop'] is False and fb_ok['stopped'] is True
+    assert classify_feedback(fb_ok, 4)[0] == 'ok'
     fb_pump = decode_feedback(0x324, 5, bytes.fromhex('1300000000'))
     assert fb_pump is not None and fb_pump['stopped'] is True and fb_pump['duty_raw'] == 0
+    assert classify_feedback(fb_pump, 4)[0] == 'ok'
+
+    # 5. EstopClearGate safety checks (release-first, D-pad neutral required, timeout re-arm)
+    clear_gate = EstopClearGate(timeout_s=0.15)
+    assert clear_gate.on_joy(True, True, 0.0) is None   # Held at startup -> ignore
+    assert clear_gate.on_joy(False, True, 0.02) is None
+    assert clear_gate.on_joy(True, False, 0.04) == 'blocked_dpad'  # D-pad held -> block
+    assert clear_gate.on_joy(True, True, 0.06) is None             # Must release first
+    assert clear_gate.on_joy(False, True, 0.08) is None
+    assert clear_gate.on_joy(True, True, 0.10) == 'clear'          # Clean rising edge -> clear
+    assert clear_gate.on_joy(True, True, 0.12) is None             # Held -> no repeat
+    assert clear_gate.on_joy(True, True, 0.30) is None             # > 150ms timeout -> requires release
+    assert clear_gate.on_joy(False, True, 0.32) is None
+    assert clear_gate.on_joy(True, True, 0.34) == 'clear'
 
     print('PASS: pump_rack_node offline protocol and state-machine tests. No CAN socket opened.')
 
@@ -485,12 +670,15 @@ def main():
     parser.add_argument('--interface', default=SLCAN_INTERFACE, help='SocketCAN interface name')
     parser.add_argument('--channel', type=int, default=PUMP_CHANNEL, help='Pump MAS channel (default: 4)')
     parser.add_argument('--dry-run', action='store_true', help='ROS 2 /joy only; do not open CAN')
+    parser.add_argument('--clear-estop', action='store_true', help='Send 0x001 CAN E-stop clear once and exit')
     parser.add_argument('--self-test', action='store_true', help='Run offline unit tests and exit')
     args, _ = parser.parse_known_args()
 
     if args.self_test:
         self_test()
         return
+    if args.clear_estop:
+        raise SystemExit(clear_estop_once(interface=args.interface, pump_channel=args.channel))
     run(interface=args.interface, channel=args.channel, dry_run=args.dry_run)
 
 

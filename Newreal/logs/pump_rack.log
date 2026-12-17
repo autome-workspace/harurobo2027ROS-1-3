@@ -1,0 +1,264 @@
+[INFO] [1797325659.597140335] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325659.652187040] [pump_rack_node]: PumpRackNode started [LIVE (slcan-pump)] pump=ch4(R1) rack=ch2/3(D-pad) clear=OPTIONS
+[WARN] [1797325659.672402838] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325659.672947889] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325661.225748376] [pump_rack_node]: 古い /joy タイムスタンプのためラック指令をゼロにします。
+[WARN] [1797325661.673628127] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325661.675252263] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325661.753573180] [pump_rack_node]: 送信状態: pump=ON (0x221 7f ff), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325662.513591394] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325663.673896953] [pump_rack_node]: 送信状態: pump=ON (0x221 7f ff), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325663.694048161] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325663.696072748] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325664.253881836] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325664.573847775] [pump_rack_node]: 送信状態: pump=ON (0x221 7f ff), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325665.495566136] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325665.695761480] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325665.699100168] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325667.697153613] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325667.700974283] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325667.753856725] [pump_rack_node]: 送信状態: pump=ON (0x221 7f ff), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325669.313905089] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325669.713791411] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325669.715653534] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325671.733953170] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325671.736138528] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325672.795515406] [pump_rack_node]: 送信状態: pump=ON (0x221 7f ff), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325673.734071818] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325673.735987926] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325674.434603703] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325675.735597928] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325675.738892671] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325677.753870862] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325677.755696782] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325679.753983017] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325679.755942677] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325681.774172684] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325681.776173703] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325683.794138521] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325683.796152442] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325685.814237244] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325685.816388752] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325687.353713825] [pump_rack_node]: 送信状態: pump=ON (0x221 7f ff), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325687.834190508] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325687.836139959] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325687.837881148] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325688.213516205] [pump_rack_node]: 送信状態: pump=ON (0x221 7f ff), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325689.854063161] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325689.856106027] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325690.553751921] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325691.854358086] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325691.856221267] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325692.594496196] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+10, h=+0) (0x218 00 00 00 00 00 0a 00 00)
+[INFO] [1797325693.254428188] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325693.494217694] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=-10, h=+0) (0x218 00 00 00 00 ff f6 00 00)
+[INFO] [1797325693.793840390] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325693.874098615] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325693.876046308] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325694.073943409] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=-10) (0x218 00 00 00 00 00 00 ff f6)
+[INFO] [1797325694.233794065] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325694.454030313] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=-10) (0x218 00 00 00 00 00 00 ff f6)
+[INFO] [1797325694.574459173] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325694.833668653] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+10) (0x218 00 00 00 00 00 00 00 0a)
+[INFO] [1797325695.293967093] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+10, h=+0) (0x218 00 00 00 00 00 0a 00 00)
+[INFO] [1797325695.333775032] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325695.495310256] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=-10) (0x218 00 00 00 00 00 00 ff f6)
+[WARN] [1797325695.874210750] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325695.876096840] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325696.214113751] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325696.393988444] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+10, h=+0) (0x218 00 00 00 00 00 0a 00 00)
+[INFO] [1797325696.654037127] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325696.673726477] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=-10) (0x218 00 00 00 00 00 00 ff f6)
+[INFO] [1797325696.713892538] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325696.934004972] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=-10, h=+0) (0x218 00 00 00 00 ff f6 00 00)
+[INFO] [1797325696.954715793] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325697.033897141] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+10) (0x218 00 00 00 00 00 00 00 0a)
+[INFO] [1797325697.214072692] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325697.293933584] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+10, h=+0) (0x218 00 00 00 00 00 0a 00 00)
+[INFO] [1797325697.354207930] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325697.433913609] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=-10) (0x218 00 00 00 00 00 00 ff f6)
+[INFO] [1797325697.513659786] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325697.694206250] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=-10, h=+0) (0x218 00 00 00 00 ff f6 00 00)
+[INFO] [1797325697.734532154] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325697.774374140] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+10) (0x218 00 00 00 00 00 00 00 0a)
+[INFO] [1797325697.873889247] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325697.894256498] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325697.896245508] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325697.974016028] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+10, h=+0) (0x218 00 00 00 00 00 0a 00 00)
+[INFO] [1797325698.013886536] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325698.113669923] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=-10) (0x218 00 00 00 00 00 00 ff f6)
+[INFO] [1797325698.254102024] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325699.473909029] [pump_rack_node]: 送信状態: pump=ON (0x221 7f ff), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325699.895451424] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325699.897271691] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325701.914019714] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325701.915843201] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325703.054965745] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325703.914076340] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325703.915910924] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325705.914241247] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325705.916150993] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325707.934563192] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325707.936490952] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325709.953956391] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325709.955864975] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325711.974800537] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325711.976796196] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325713.996952562] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325713.999067392] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[INFO] [1797325714.253769175] [pump_rack_node]: 送信状態: pump=ON (0x221 7f ff), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[INFO] [1797325715.234582950] [pump_rack_node]: 送信状態: pump=OFF (0x221 00 01), rack=(v=+0, h=+0) (0x218 00 00 00 00 00 00 00 00)
+[WARN] [1797325716.013849659] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325716.015856637] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325718.015065472] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325718.017505610] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325720.035741346] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325720.038839235] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325722.054662620] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325722.056556777] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325724.074282818] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325724.076173159] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325726.074775350] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325726.076649381] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325728.094539306] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325728.096490309] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325730.114092225] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325730.116121640] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325732.115069285] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325732.117634427] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325734.115106653] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325734.117190638] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325736.134522080] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325736.136571595] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325738.154005151] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325738.156154810] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325740.154099287] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325740.156904174] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325742.154855912] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325742.157313979] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325744.155027553] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325744.157109127] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325746.174128176] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325746.176266377] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325748.176483664] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325748.179352335] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325750.194913951] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325750.197264012] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325752.213944539] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325752.215776331] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325754.233785373] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325754.235843530] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325756.234012334] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325756.236196280] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325758.254117334] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325758.256139893] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325760.275408431] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325760.279045504] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325762.274131144] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325762.276118131] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325764.276095485] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325764.277955454] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325766.295069776] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325766.297072911] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325768.315205248] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325768.317082394] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325770.333922441] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325770.335780117] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325772.355656753] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325772.357731398] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325774.374097245] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325774.376027502] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325776.394161265] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325776.396016011] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325778.394529169] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325778.396601188] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325780.394132954] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325780.396007213] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325782.394720074] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325782.397152296] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325784.414365226] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325784.416262375] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325786.414696388] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325786.416857031] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325788.435442551] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325788.437306649] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325790.454105737] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325790.456247866] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325792.454103003] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325792.456235109] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325794.474170446] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325794.476409124] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325796.494344400] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325796.496269747] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325798.514045636] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325798.515937194] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325800.514043920] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325800.516632965] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325802.514582916] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325802.516665441] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325804.534047026] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325804.536045238] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325806.534478643] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325806.536360319] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325808.554000544] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325808.556591364] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325810.553992452] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325810.556097948] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325812.574124546] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325812.576024325] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325814.574353642] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325814.576361070] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325816.573991614] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325816.575898794] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325818.594071620] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325818.596035393] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325820.613926464] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325820.615895830] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325822.614178077] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325822.616041001] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325824.633945504] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325824.635798447] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325826.634516005] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325826.636371551] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325828.653827690] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325828.656074660] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325830.655145912] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325830.658308555] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325832.654196985] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325832.656813124] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325834.674199950] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325834.676170196] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325836.694962523] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325836.698089672] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325838.693968997] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325838.695809451] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325840.714000929] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325840.716205836] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325842.714000073] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325842.715822758] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325844.714004898] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325844.715875342] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325846.734065140] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325846.736030752] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325848.753924525] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325848.755856126] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325850.754634287] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325850.756951998] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325852.754146231] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325852.756028006] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325854.773782511] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325854.775715321] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325856.794036810] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325856.795948917] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325858.814041852] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325858.816057071] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325860.815717320] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325860.819021772] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325862.833647258] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325862.835542305] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325864.835697782] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325864.837564265] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325866.854033556] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325866.856093591] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325868.874148349] [pump_rack_node]: ラック ch2 (0x322): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。
+[WARN] [1797325868.876010433] [pump_rack_node]: ラック ch3 (0x323): CAN E-stop保持/計測無効 (status=0x37, dlc=3)。C610電源・緑ランプID・CAN2配線を確認後、OPTIONSボタンまたは --clear-estop で解除してください。

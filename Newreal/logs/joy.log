@@ -1,3 +1,3 @@
-[INFO] [1797245753.918713296] [game_controller]: Controller Found: device_id=0, device_name=Sony Interactive Entertainment Wireless Controller
-[INFO] [1797245753.918975574] [game_controller]: Opened game controller: PS4 Controller,  deadzone: 0.000000, rumble: Yes
-[INFO] [1797246101.623305175] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1797490847.758288222] [game_controller]: Controller Found: device_id=0, device_name=Sony Interactive Entertainment Wireless Controller
+[INFO] [1797490847.758527232] [game_controller]: Opened game controller: PS4 Controller,  deadzone: 0.000000, rumble: Yes
+[INFO] [1797490973.996908670] [rclcpp]: signal_handler(SIGINT/SIGTERM)
