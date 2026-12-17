@@ -407,7 +407,7 @@ SENSORSUB_PID=$!
 echo ""
 echo "起動完了！"
 echo "  PS4 スティック : 手動移動（L1不要）"
-echo "  △ ボタン       : ボール自動接近開始（0〜許容誤差へ旋回 → None連続N回まで直進）"
+echo "  △ ボタン       : ボール自動接近開始（未検出時は右回転探索 → 目標範囲へ旋回 → None連続N回まで直進）"
 echo "  × ボタン       : 自動接近を中止して手動へ戻る"
 if [[ "${PREVIEW_ONLY}" != "true" ]] && [[ "${USE_PUMP_RACK}" == "true" ]]; then
   echo "  R1 ボタン      : ポンプ ON/OFF 切替（slcan-pump ch4）"

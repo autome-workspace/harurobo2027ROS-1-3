@@ -38,8 +38,10 @@ APPROACH_SPEED_MPS = 0.726     # ボール自動接近（前進）時の直進�
 KP_YAW = 6.6                   # 自動旋回の比例ゲイン（画面端で定格 6.6 rad/s に到達）
 MAX_YAW = 6.60                 # 自動旋回の最大角速度 [rad/s] (モーター定格出力速度 6.6 rad/s)
 MIN_YAW = 0.0                  # 摩擦対策の最低旋回速度（通常 0.0）
+SEARCH_YAW_RADPS = -2.0        # 未検出時の探索旋回速度 [rad/s]（負=右回り / 正=左回り）
+ALIGN_OFFSET_MIN_PX = 32.0     # 自動旋回の停止目標下限 [px]（大きいほど右旋回を多く入れてから直進）
 
-ALIGN_SETTLE_FRAMES = 3        # 0〜許容誤差内に連続 N フレーム入ったら前進開始
+ALIGN_SETTLE_FRAMES = 3        # 目標範囲内に連続 N フレーム入ったら前進開始
 LOST_STOP_FRAMES = 5           # 前進中に None が連続 N フレーム続いたら停止・終了
 
 BUTTON_TRIANGLE = 3            # △ボタン：ボール自動接近 開始
@@ -69,31 +71,44 @@ def compute_yaw_command(
     kp_yaw: float = KP_YAW,
     max_yaw: float = MAX_YAW,
     min_yaw: float = MIN_YAW,
+    target_min: float = ALIGN_OFFSET_MIN_PX,
+    search_yaw: float = 0.0,
 ) -> tuple[float, str]:
-    """Return (angular_z [rad/s], status_label) to bring offset into [0, tolerance].
+    """Return (angular_z [rad/s], status_label) to bring offset into [target_min, target_min + tolerance].
 
     offset = img_w / 2 - center_x:
-      - offset < 0: ball is right of center -> turn right (angular.z < 0)
-      - offset > tolerance: ball is left of tolerance -> turn left (angular.z > 0)
-      - 0 <= offset <= tolerance: aligned -> stop (angular.z = 0.0)
+      - offset is None: rotate in place with search_yaw to find the ball
+      - offset < target_min: ball is right of target -> turn right (angular.z < 0)
+      - offset > target_min + tolerance: ball is left of target -> turn left (angular.z > 0)
+      - target_min <= offset <= target_min + tolerance: aligned -> stop (angular.z = 0.0)
     """
     if (
-        offset is None
-        or not math.isfinite(offset)
-        or not math.isfinite(tolerance)
+        not math.isfinite(tolerance)
         or tolerance < 0
+        or not math.isfinite(target_min)
         or img_width <= 0
     ):
-        return 0.0, '未検出（停止）'
+        return 0.0, '異常値（停止）'
 
-    if 0.0 <= offset <= tolerance:
+    if offset is None:
+        if not math.isfinite(search_yaw) or search_yaw == 0.0:
+            return 0.0, '未検出（停止）'
+        capped_search = max(-TWIST_DRIVE_MAX_YAW, min(TWIST_DRIVE_MAX_YAW, float(search_yaw)))
+        label = '未検出（右回転探索）' if capped_search < 0.0 else '未検出（左回転探索）'
+        return float(capped_search), label
+
+    if not math.isfinite(offset):
+        return 0.0, '異常値（停止）'
+
+    target_max = target_min + tolerance
+    if target_min <= offset <= target_max:
         return 0.0, '許容範囲内（停止）'
 
-    if offset < 0.0:
-        error_px = offset
+    if offset < target_min:
+        error_px = offset - target_min
         status = '右旋回'
     else:
-        error_px = offset - tolerance
+        error_px = offset - target_max
         status = '左旋回'
 
     capped_max_yaw = min(abs(max_yaw), TWIST_DRIVE_MAX_YAW)
@@ -126,6 +141,8 @@ class SensorSubscriber(Node):
             ('kp_yaw', KP_YAW),
             ('max_yaw', MAX_YAW),
             ('min_yaw', MIN_YAW),
+            ('search_yaw', SEARCH_YAW_RADPS),
+            ('align_offset_min', ALIGN_OFFSET_MIN_PX),
             ('align_settle_frames', ALIGN_SETTLE_FRAMES),
             ('lost_stop_frames', LOST_STOP_FRAMES),
             ('sensor_timeout', SENSOR_TIMEOUT_S),
@@ -141,6 +158,13 @@ class SensorSubscriber(Node):
         self.kp_yaw = float(self.get_parameter('kp_yaw').value)
         self.max_yaw = min(abs(float(self.get_parameter('max_yaw').value)), TWIST_DRIVE_MAX_YAW)
         self.min_yaw = max(0.0, float(self.get_parameter('min_yaw').value))
+        search_yaw_param = float(self.get_parameter('search_yaw').value)
+        self.search_yaw = (
+            max(-TWIST_DRIVE_MAX_YAW, min(TWIST_DRIVE_MAX_YAW, search_yaw_param))
+            if math.isfinite(search_yaw_param) else 0.0
+        )
+        offset_min_param = float(self.get_parameter('align_offset_min').value)
+        self.align_offset_min = offset_min_param if math.isfinite(offset_min_param) else ALIGN_OFFSET_MIN_PX
         self.align_settle_frames = max(1, int(self.get_parameter('align_settle_frames').value))
         self.lost_stop_frames = max(1, int(self.get_parameter('lost_stop_frames').value))
         self.sensor_timeout = max(0.05, float(self.get_parameter('sensor_timeout').value))
@@ -167,6 +191,7 @@ class SensorSubscriber(Node):
         self.get_logger().info(
             f'SensorSubscriber started (cmd_vel={self.cmd_vel_topic}, '
             f'save_img={self.save_img}, verbose={self.verbose}, '
+            f'search_yaw={self.search_yaw:+.2f}, offset_min={self.align_offset_min:+.1f}px, '
             f'settle_N={self.align_settle_frames}, lost_N={self.lost_stop_frames})'
         )
 
@@ -231,8 +256,10 @@ class SensorSubscriber(Node):
             if self.always_detect and self.frame_is_fresh(now):
                 offset, tolerance = self.detect_ball(self.latest_frame)
                 offset_text = 'None' if offset is None else f'{offset:+.1f}px'
+                target_min = self.align_offset_min
+                target_max = target_min + tolerance
                 self.get_logger().info(
-                    f'MANUAL(検出確認): offset={offset_text} (許容: 0..{tolerance:.1f}px)',
+                    f'MANUAL(検出確認): offset={offset_text} (許容: {target_min:+.1f}..{target_max:+.1f}px)',
                     throttle_duration_sec=1.0,
                 )
             self.cmd_pub.publish(cmd)
@@ -254,10 +281,9 @@ class SensorSubscriber(Node):
         offset, tolerance = self.detect_ball(frame)
 
         if self.state == 'AUTO_ALIGN':
-            if offset is None:
-                self.align_count = 0
-                wz, label = 0.0, '未検出（停止）'
-            elif 0.0 <= offset <= tolerance:
+            target_min = self.align_offset_min
+            target_max = target_min + tolerance
+            if offset is not None and math.isfinite(offset) and target_min <= offset <= target_max:
                 self.align_count += 1
                 wz, label = 0.0, f'範囲内確認 ({self.align_count}/{self.align_settle_frames})'
                 if self.align_count >= self.align_settle_frames:
@@ -274,11 +300,13 @@ class SensorSubscriber(Node):
                     kp_yaw=self.kp_yaw,
                     max_yaw=self.max_yaw,
                     min_yaw=self.min_yaw,
+                    target_min=target_min,
+                    search_yaw=self.search_yaw,
                 )
             cmd.angular.z = wz
             offset_text = 'None' if offset is None else f'{offset:+.1f}px'
             self.get_logger().info(
-                f'AUTO_ALIGN [{label}]: offset={offset_text} (0..{tolerance:.1f}px), wz={wz:+.3f}',
+                f'AUTO_ALIGN [{label}]: offset={offset_text} ({target_min:+.1f}..{target_max:+.1f}px), wz={wz:+.3f}',
                 throttle_duration_sec=0.5,
             )
 
