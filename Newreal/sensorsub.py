@@ -30,7 +30,7 @@ from manual_drive import (  # noqa: E402
 # ※ 速度をさらに上げたい場合は manual_drive.py の
 #    TWIST_MAX_LINEAR / TWIST_MAX_YAW もあわせて引き上げてください
 # ============================================================
-MANUAL_MAX_LINEAR_MPS = 0.726  # PS4 左スティック最大時の並進速度 [m/s] (0.110 m/rad × 定格 6.6 rad/s)
+MANUAL_MAX_LINEAR_MPS = 4.55  # PS4 左スティック最大時の並進速度 [m/s] (0.110 m/rad × 定格 6.6 rad/s)
 MANUAL_MAX_YAW_RADPS = 6.60    # PS4 右スティック最大時の旋回速度 [rad/s] (モーター定格出力速度 6.6 rad/s)
 JOY_DEADZONE = 0.12            # スティック不感帯（0.0〜1.0）
 

@@ -27,7 +27,7 @@ from probe_dm3520_readonly import CAN_FRAME, CAN_RAW_ERR_FILTER, CAN_ERR_MASK, v
 # ※ sensorsub.py の目標速度より少し余裕を持たせて丸め誤差停止を防ぐ
 # ※ 実際の車輪指令は bench_ds4_four.WHEEL_CAP (= 6.6 rad/s, モーター定格最大) で頭打ちされます
 # ============================================================
-TWIST_MAX_LINEAR = 0.80   # /cmd_vel で許容する並進速度上限 [m/s] (0.726 m/s + 余裕)
+TWIST_MAX_LINEAR = 4.55   # /cmd_vel で許容する並進速度上限 [m/s] (0.726 m/s + 余裕)
 TWIST_MAX_YAW = 6.80      # /cmd_vel で許容する旋回速度上限 [rad/s] (6.60 rad/s + 余裕)
 CMD_VEL_TIMEOUT = 0.50    # /cmd_vel 受信が途絶えた際に速度 0 にする時間 [秒]
 # ============================================================
