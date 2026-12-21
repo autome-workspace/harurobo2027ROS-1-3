@@ -2,6 +2,26 @@
 
 作業環境は Ubuntu 24.04 と ROS 2 Jazzy。
 
+## Windows でシミュレーションを開始する
+
+セットアップ済みの練習用 PC で PowerShell を開き、次のコマンドを実行します。作業フォルダはどこでも構いません。
+
+```powershell
+wsl -d Ubuntu-24.04 -u haruros -- /home/haruros/sim
+```
+
+PowerShell を開いたまま、**Harurobo | Practice**（表示）と **Harurobo | 操作**（操作）の 2 画面が開くのを待ちます。操作画面をクリックして WASD で移動、Q / E で旋回します。カメラは後ろ向きなので、映像の方向へ進むキーは **S** です。
+
+終了するには起動した PowerShell で Ctrl+C を押します。起動端末が見つからない場合は、別の PowerShell から停止できます。
+
+```powershell
+wsl -d Ubuntu-24.04 -u haruros -- /home/haruros/sim stop
+```
+
+この方法は WSL 内の起動スクリプトと Windows 用アプリを導入済みの PC 向けです。リポジトリをクローンしただけの環境では使えません。[操作方法・自動回収・Ubuntu でのビルド手順](simulation/README.md)も参照してください。
+
+## フォルダ構成
+
 | フォルダ | 内容 |
 | --- | --- |
 | [real/](real/) | 実機の IMU、LiDAR、地図作成、コントローラー操作、[ボール自動接近](real/src/ball_auto_approach/README.md) |
