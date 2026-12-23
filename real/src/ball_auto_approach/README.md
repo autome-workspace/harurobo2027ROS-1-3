@@ -1,5 +1,65 @@
 # カメラとLD03によるボールへの自動接近
 
+## 赤キャンプ用の回収・投入ノード（実機未検証）
+
+`collection_controller` はシミュレーションから移植した独立ノード。下記の350 mm接近用ノードとは別に起動する。既定は無効。走行出力は独立している。機構は Newreal のポンプ・ラックドライバに接続できる。吸着・投入は目視確認する。
+
+### ポンプ・ラック接続（オプション）
+
+リポジトリ直下から、下記ビルド後の環境で実行する。試験は模擬値のみ使用する。
+
+```bash
+source real/install/setup.bash
+ROS_DOMAIN_ID=96 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST python3 real/src/ball_auto_approach/test/ros_rack_smoke.py Newreal
+# 実機Linuxで slcan-pump の受信のみ。Ctrl+Cで終了
+python3 Newreal/pump_rack_node.py --read-positions
+```
+
+`config/rack.example.json` を別名でコピーし、各軸の原点と使用上限の24 bit生値を zero と end、対応する実移動量を stroke（m）、伸長方向の速度符号を direction（±1）、速度指令の大きさを speed（整数1〜10）に設定する。ch2=supply（昇降）、ch3=reach（前後）、ch4=ポンプ。エンコーダの差は半周分のカウンタ範囲未満を想定する。再起動や通信断の後は原点を再確認する。未設定または昇降420 mm・前後335 mmと異なる設定では起動しない。
+
+計測は実機Linuxのリポジトリ直下で行う。通常の手動ドライバを既定の方向設定で使用し、別端末で次を実行する。
+
+```bash
+python3 Newreal/measure_rack.py --output rack.json
+```
+
+計測プログラムはCAN送信を行わない。機構を無負荷にし、手動で昇降下端→上端→下端、前後収納端→伸長端→収納端の順で停止させ、各位置でEnterを押す。ストッパーに押し付けない。各軸の移動方向を質問に従って入力する。1秒間の中央値を使い、値のばらつきや原点再現誤差が大きい場合は保存しない。速度は暫定で1。計測後は手動ドライバを終了し、同じ原点が維持されていることを確認する。
+
+```bash
+python3 Newreal/pump_rack_node.py --collection-config rack.json --dry-run
+```
+
+昇降目標は上端から5 mmの余裕を設けて415 mm。前後目標はシミュレーション由来の280.623 mm。どちらも実機での受け渡し位置を確認する。
+
+ドライバの `--collection-config 設定ファイル` で専用モードに切り替える。通常の手動ノードや start_robot.sh と同時起動しない。`--dry-run` を併用すればCANを開かない。専用モードは手動のR1・十字キー・非常停止解除を無効にし、L1保持と中立入力を要求する。`/collection/arm_command`（JointState、supply・reach・vacuumの順、空のpositionは停止）を受け、実測位置を `/collection/joints` に返す。指令途絶、L1解除、CAN異常時はラック速度ゼロ・ポンプOFFを指令する。吸着物が落下し得る。停電・通信断時の保持や機械的な落下防止は実機側で確認する。CAN異常で停止した場合は原因を解消し、原点確認後に再起動する。ポンプの通電を吸着成功として扱わない。
+
+リポジトリ直下からROS 2 Jazzyでビルドし、駆動系を接続せずに試験する。
+
+```bash
+source /opt/ros/jazzy/setup.bash
+cd real
+colcon build --packages-up-to ball_auto_approach
+source install/setup.bash
+python3 -m unittest discover -s src/ball_auto_approach/test
+ROS_DOMAIN_ID=96 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST python3 src/ball_auto_approach/test/ros_collection_smoke.py
+ros2 run ball_auto_approach collection_controller
+```
+
+### 入力と設定
+
+- 後方カメラとLD03を較正し、`ball_localizer` に `rear_collection:=true` と `association_mode:=calibrated` を設定する。前方用の経験式は使えない。開始時に `/ball/estimate` の有効な単球推定（base_link、負のX）を固定する。複数球の選択画面は含まない。
+- `/odom` は odom → base_link。パラメータ `field_from_odom` は赤キャンプ中心を (-1.713, 0) m としたフィールドでのodom原点 [x, y, yaw]（m、rad）。既定の [0.0, 0.0, 0.0] は両座標系が一致する場合だけ使える。
+- `/collection/joints` は時刻付きJointStateで supply と reach をmで返す。既定ではセンサー不要。`/collection/status` の SUCTION で吸着、DROP で投入を目視し、L1保持中にボタン0をそれぞれ押し直す。各段階の開始0.5秒後から15秒以内に確認する。吸着中の脱落は検知できない。センサーを追加して manual_confirmation:=false にした場合のみ、`/collection/vacuum_state` はStringで empty、holding、delivered のいずれか。投入を確認したら delivered を1秒以上保持し、次の回収前に empty に戻す。各入力は0.3秒以内に更新する。
+- 隔離試験で `--ros-args -p enabled:=true` を付けると、`/joy` のL1（9）を保持しボタン3を押して開始できる。L1解除、ボタン1、スティック入力、Joy途絶（0.15秒）で停止する。
+
+### 出力と制約
+
+`/collection/` 配下に cmd_vel（Twist）、supply と reach（Float64、m）、vacuum と active（Bool）、status（String）を送る。停止時は速度ゼロ、active=false、機構指令の送信停止となる。受信側で通信断と停止時の制動、吸着保持、可動限界を管理する。既存の走行出力へ直接合流させず、排他制御と障害物判定を介すること。
+
+投入方向から約7°以内では横合わせ後に直進して吸着し、無旋回で戻る。他の向きでは退避、旋回、回収、投入後の後退を行う。パッド位置、台車移動280.623 mm、速度とフィールド寸法はシミュレーションの仮値。一般の障害物回避と移動した球の再追跡は含まない。
+
+## 既存の350 mm接近モード
+
 ROS 2 Jazzyの実機ワークスペース用。停止目標はLD03からボール表面まで350mm（許容差±10mm）。ボールから350mmより離れた位置から開始する。既存のLD03ドライバ、SDLのPS4入力、4輪の較正済みミキサー、L1デッドマン、CAN watchdogを使う。自動接近は相対座標だけで動作する。
 
 ## ビルドと起動

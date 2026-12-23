@@ -2,7 +2,7 @@ from glob import glob
 from setuptools import setup
 
 package_name = 'ball_auto_approach'
-nodes = ('usb_camera', 'ball_detector', 'ball_localizer', 'approach_controller')
+nodes = ('usb_camera', 'ball_detector', 'ball_localizer', 'approach_controller', 'collection_controller')
 setup(
     name=package_name,
     version='0.1.0',

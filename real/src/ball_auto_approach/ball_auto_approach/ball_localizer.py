@@ -67,6 +67,7 @@ class BallLocalizer(Node):
             ('empirical_limits', [0.0]), ('empirical_coefficients', [0.0]),
             ('empirical_pixel_error', [14.0, 14.0, 20.0]),
             ('base_frame', 'base_link'), ('ball_radius', .030), ('ball_center_z', .045),
+            ('rear_collection', False),
             ('max_stamp_skew', .10), ('scan_stamp_is_end', True),
             ('cluster_gap', .035), ('max_missing_bins', 2), ('min_points', 4), ('fit_error', .009),
             ('angular_gate', .07), ('size_ratio_limit', 1.6), ('max_range', 2.0),
@@ -243,7 +244,7 @@ class BallLocalizer(Node):
             center[2] = z
             if self.p('sphere_surface_distance'):
                 distance = float(math.sqrt(float(center_2d @ center_2d) + offset**2) - radius)
-            if center[0] <= 0:
+            if (center[0] >= 0 if self.p('rear_collection') else center[0] <= 0):
                 continue
             matched = (self.matches_track(center, distance) if estimate.tracking
                        else self.matches_image(detection, center, distance, radius, camera))

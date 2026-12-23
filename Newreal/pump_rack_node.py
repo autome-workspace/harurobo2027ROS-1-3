@@ -341,7 +341,8 @@ def clear_estop_once(interface: str = SLCAN_INTERFACE, pump_channel: int = PUMP_
     return 1 if failed else 0
 
 
-def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: bool = False):
+def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: bool = False,
+        collection_config=None):
     import rclpy
     from rclpy.clock import Clock, ClockType
     from rclpy.node import Node
@@ -378,6 +379,13 @@ def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: 
             self.fb_last_warn_at: dict[int, float] = {}
             self.pending_clear_check_at: float | None = None
             self.last_state = None
+            self.bridge = None
+            if collection_config:
+                from ball_auto_approach.rack_bridge import RackBridge
+                if self.pump_channel != 4:
+                    raise ValueError('Collection requires pump channel 4')
+                self.bridge = RackBridge(self, collection_config)
+                self.get_logger().info('Collection mode: manual rack, R1 and OPTIONS disabled')
             self.can = None
             if not self.dry_run:
                 self.can = open_slcan_socket(self.interface)
@@ -446,6 +454,9 @@ def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: 
                 len(msg.buttons) > max(required_buttons)
                 and all(msg.buttons[i] in (0, 1) for i in required_buttons)
             )
+            if self.bridge:
+                self.bridge.joy(msg, valid_buttons and self.stamp_valid(msg.header.stamp))
+                return
             if not valid_buttons:
                 self.pump.on_joy(False, now, valid=False)
                 self.rack.on_joy((False, False, False, False), now, valid=False)
@@ -495,6 +506,8 @@ def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: 
                     return
                 cid, dlc, data = CAN_FRAME.unpack(packet)
                 if cid & CAN_ERR_FLAG:
+                    if self.bridge:
+                        self.bridge.fault = True
                     self.get_logger().warning(
                         f'CANバスエラーフレーム mask={cid & CAN_ERR_MASK:#010x} data={data[:dlc].hex(" ")}',
                         throttle_duration_sec=2.0,
@@ -503,6 +516,8 @@ def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: 
                 fb = decode_feedback(cid, dlc, data[:dlc])
                 if fb is None:
                     continue
+                if self.bridge:
+                    self.bridge.feedback(fb, now)
                 state, text = classify_feedback(fb, self.pump_channel)
                 prev_state = self.fb_state.get(cid)
                 self.fb_state[cid] = state
@@ -532,11 +547,16 @@ def run(interface: str = SLCAN_INTERFACE, channel: int = PUMP_CHANNEL, dry_run: 
                 self.can.send(pack_can_frame(p_id, p_data))
                 self.can.send(pack_can_frame(r_id, r_data))
             except OSError as error:
+                if self.bridge:
+                    self.bridge.fault = True
                 self.get_logger().error(f'CAN送信失敗: {error}', throttle_duration_sec=1.0)
 
         def tick(self):
             now = time.monotonic()
             self.drain_feedback(now)
+            if self.bridge:
+                self.send_outputs(*self.bridge.tick(now))
+                return
             if self.pending_clear_check_at is not None and now >= self.pending_clear_check_at:
                 self.check_clear_result()
             pump_on = self.pump.command(now)
@@ -665,21 +685,53 @@ def self_test():
     print('PASS: pump_rack_node offline protocol and state-machine tests. No CAN socket opened.')
 
 
+def monitor_positions(interface):
+    """Print current encoder counts without sending any CAN commands."""
+    import select
+    with open_slcan_socket(interface) as bus:
+        while True:
+            samples = {}
+            end = time.monotonic() + .25
+            while time.monotonic() < end:
+                if not select.select([bus], [], [], max(0., end-time.monotonic()))[0]:
+                    break
+                cid, dlc, data = CAN_FRAME.unpack(bus.recv(CAN_FRAME.size))
+                if cid in (0x322, 0x323):
+                    fb = decode_feedback(cid, dlc, data)
+                    samples[cid] = (fb['pos_raw'] if fb and 'pos_raw' in fb
+                                    and not fb['status'] & 0x2f else 'invalid')
+            print('ch2:', samples.get(0x322, 'missing'), 'ch3:', samples.get(0x323, 'missing'),
+                  flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--interface', default=SLCAN_INTERFACE, help='SocketCAN interface name')
     parser.add_argument('--channel', type=int, default=PUMP_CHANNEL, help='Pump MAS channel (default: 4)')
     parser.add_argument('--dry-run', action='store_true', help='ROS 2 /joy only; do not open CAN')
+    parser.add_argument('--collection-config', help='Use exclusive collection mode with calibrated axis JSON')
+    parser.add_argument('--read-positions', action='store_true', help='Receive encoder counts only')
     parser.add_argument('--clear-estop', action='store_true', help='Send 0x001 CAN E-stop clear once and exit')
     parser.add_argument('--self-test', action='store_true', help='Run offline unit tests and exit')
     args, _ = parser.parse_known_args()
+    if args.read_positions:
+        if args.clear_estop or args.dry_run or args.collection_config:
+            parser.error('Use --read-positions on its own')
+        try:
+            monitor_positions(args.interface)
+        except KeyboardInterrupt:
+            pass
+        return
+    if args.clear_estop and (args.collection_config or args.dry_run):
+        parser.error('E-stop clear is separate from collection and dry-run')
 
     if args.self_test:
         self_test()
         return
     if args.clear_estop:
         raise SystemExit(clear_estop_once(interface=args.interface, pump_channel=args.channel))
-    run(interface=args.interface, channel=args.channel, dry_run=args.dry_run)
+    run(interface=args.interface, channel=args.channel, dry_run=args.dry_run,
+        collection_config=args.collection_config)
 
 
 if __name__ == '__main__':
