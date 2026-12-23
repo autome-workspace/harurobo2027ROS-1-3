@@ -1,0 +1,6 @@
+{
+  "horizontal_close": [1, 0, 0, 0],
+  "vertical_up": [1, 1, 0, 0],
+  "vertical_down": [1, 0, 0, 0],
+  "horizontal_open": [0, 0, 0, 0]
+}
